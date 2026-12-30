@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>Page introuvable — English Journey</title>
+<script>
+  const home = '/english-journey/';
+  if (['index.html/', 'index.html/index.html'].some(path => location.pathname === home + path)) {
+    location.replace(home + location.search + location.hash);
+  }
+</script>
+<h1>Page introuvable</h1>
+<p><a href="/english-journey/">Ouvrir English Journey</a></p>
+</html>
