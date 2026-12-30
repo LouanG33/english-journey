@@ -1,4 +1,4 @@
-const CACHE = 'ej-static-v4';
+const CACHE = 'ej-static-v5';
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache =>
