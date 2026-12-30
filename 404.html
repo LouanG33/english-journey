@@ -4,10 +4,15 @@
 <title>Page introuvable — English Journey</title>
 <script>
   const home = '/english-journey/';
-  if (['index.html/', 'index.html/index.html'].some(path => location.pathname === home + path)) {
-    location.replace(home + location.search + location.hash);
+  const legacyPaths = [home + 'index.html/', home + 'index.html/index.html'];
+  if (legacyPaths.includes(location.pathname)) {
+    const destination = new URL(home, location.origin);
+    destination.search = location.search;
+    destination.searchParams.set('from', 'legacy');
+    destination.hash = location.hash;
+    location.replace(destination.href);
   }
 </script>
 <h1>Page introuvable</h1>
-<p><a href="/english-journey/">Ouvrir English Journey</a></p>
+<p><a href="/english-journey/?from=legacy">Ouvrir English Journey</a></p>
 </html>
